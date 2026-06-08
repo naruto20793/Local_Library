@@ -3,7 +3,8 @@ var router = express.Router();
 
 // GET home page.
 router.get("/", (req, res) => {
-  res.redirect("/catalog");
+  // Redireciona para o tema Lord of Mysteries
+  res.redirect("/lord/characters");
 });
 
 module.exports = router;

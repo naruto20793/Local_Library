@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <a href="/">Lord of Mysteries</a>
+        </div>
+        <nav class="navbar">
+          <ul class="nav-list">
+            <li><a href="/">Início</a></li>
+            <li class="dropdown">
+              <a href="#">Grupos <i class="fa fa-caret-down"></i></a>
+              <div class="dropdown-menu">
+                <% if (catalog && catalog.groups) { %>
+                  <% catalog.groups.forEach(function(g){ %>
+                    <a href="#" class="group-link" data-group="<%= g.name %>"><%= g.name %></a>
+                  <% }) %>
+                <% } %>
+              </div>
+            </li>
+            <li><a href="/lord/characters">Personagens</a></li>
+            <li><a href="/lord/artifacts">Artefatos</a></li>
+            <li><a href="/lord/locations">Locais</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <script>
+      // quando clicar em um grupo, redireciona para o formulário de criação com query param
+      document.addEventListener('click', function(e){
+        var el = e.target.closest && e.target.closest('.group-link');
+        if (!el) return;
+        e.preventDefault();
+        var group = encodeURIComponent(el.dataset.group);
+        // abre o formulário de criação de personagens com o grupo pre-selecionado
+        window.location.href = '/lord/characters/new?group=' + group;
+      });
+    </script>
+  </body>
+</html>

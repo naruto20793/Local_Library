@@ -1,3 +1,7 @@
-<h1><%= message %></h1>
+<% if (error && error.status === 404) { %>
+	<h1>Não encontrado</h1>
+<% } else { %>
+	<h1>Ocorreu um erro</h1>
+<% } %>
 <h2><%= error.status %></h2>
 <pre><%= error.stack %></pre>

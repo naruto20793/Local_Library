@@ -1,0 +1,13 @@
+<%- include('partials/header', { catalog: catalog }) %>
+
+<div class="container">
+  <h1><%= item.name %></h1>
+  <p><strong>Categoria:</strong> <%= item.category %></p>
+  <% if (item.role) { %><p><strong>Papel:</strong> <%= item.role %></p><% } %>
+  <% if (item.power) { %><p><strong>Poder:</strong> <%= item.power %></p><% } %>
+  <% if (item.description) { %><p><strong>Descrição:</strong> <%= item.description %></p><% } %>
+  <p>
+    <a href="/lord/<%= route %>">Voltar à lista</a> •
+    <a href="/lord/<%= route %>/<%= item._id %>/edit">Editar</a>
+  </p>
+</div>

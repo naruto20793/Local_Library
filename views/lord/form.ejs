@@ -1,0 +1,121 @@
+<%- include('partials/header', { catalog: catalog }) %>
+
+<div class="container">
+  <h1><%= title %></h1>
+  <form action="<%= action === 'create' ? ('/lord/' + route) : ('/lord/' + route + '/' + item._id + '/update') %>" method="post">
+    <div class="form-row">
+      <label>Nome</label>
+      <input type="text" name="name" value="<%= item.name || '' %>" required>
+    </div>
+
+    <div class="form-row">
+      <label>Grupo</label>
+      <select id="groupSelect" name="group">
+        <option value="">-- selecione o grupo --</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Caminho</label>
+      <select id="pathSelect" name="role">
+        <option value="">-- selecione o caminho --</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Sequência</label>
+      <select id="seqSelect" name="power">
+        <option value="">-- selecione a sequência --</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Descrição</label>
+      <textarea name="description"><%= item.description || '' %></textarea>
+    </div>
+
+    <div class="form-row">
+      <button type="submit"><%= action === 'create' ? 'Criar' : 'Atualizar' %></button>
+      <a href="/lord/<%= route %>">Cancelar</a>
+    </div>
+  </form>
+
+  <script>
+    // dados do catálogo vindos do servidor
+    var catalog = <%- JSON.stringify(catalog || { groups: [] }) %>;
+
+    function $(id){ return document.getElementById(id); }
+
+    function populateGroups(){
+      var sel = $('groupSelect');
+      catalog.groups.forEach(function(g, idx){
+        var opt = document.createElement('option');
+        opt.value = g.name;
+        opt.text = g.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    function populatePathsForGroup(groupName){
+      var sel = $('pathSelect');
+      sel.innerHTML = '<option value="">-- selecione o caminho --</option>';
+      var g = catalog.groups.find(function(x){ return x.name === groupName; });
+      if (!g) return;
+      g.paths.forEach(function(p){
+        var opt = document.createElement('option');
+        opt.value = p.name;
+        opt.text = p.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    function populateSeqForPath(groupName, pathName){
+      var sel = $('seqSelect');
+      sel.innerHTML = '<option value="">-- selecione a sequência --</option>';
+      var g = catalog.groups.find(function(x){ return x.name === groupName; });
+      if (!g) return;
+      var p = g.paths.find(function(x){ return x.name === pathName; });
+      if (!p) return;
+      p.sequences.forEach(function(s){
+        var opt = document.createElement('option');
+        opt.value = s;
+        opt.text = s;
+        sel.appendChild(opt);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      populateGroups();
+
+      var initialGroup = '<%= (item.group || '') %>';
+      var initialPath = '<%= (item.role || '') %>';
+      var initialSeq = '<%= (item.power || '') %>';
+
+      // se houver group na query string, use-o como inicial (prioridade)
+      var params = new URLSearchParams(window.location.search);
+      var qsGroup = params.get('group');
+      if (qsGroup) initialGroup = decodeURIComponent(qsGroup);
+
+      if (initialGroup) {
+        $('groupSelect').value = initialGroup;
+        populatePathsForGroup(initialGroup);
+      }
+      if (initialPath) {
+        $('pathSelect').value = initialPath;
+        populateSeqForPath(initialGroup || $('groupSelect').value, initialPath);
+      }
+      if (initialSeq) {
+        $('seqSelect').value = initialSeq;
+      }
+
+      $('groupSelect').addEventListener('change', function(){
+        populatePathsForGroup(this.value);
+        $('seqSelect').innerHTML = '<option value="">-- selecione a sequência --</option>';
+      });
+
+      $('pathSelect').addEventListener('change', function(){
+        populateSeqForPath($('groupSelect').value, this.value);
+      });
+    });
+  </script>
+</div>

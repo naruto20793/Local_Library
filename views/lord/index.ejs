@@ -1,0 +1,27 @@
+<%- include('partials/header', { catalog: catalog }) %>
+
+<div class="container">
+  <h1><%= title %></h1>
+  <p class="lead"><a href="/">Início</a> • <a href="/lord/<%= route %>/new">Criar novo</a></p>
+    <% if (items && items.length) { %>
+      <ul class="lord-list">
+        <% items.forEach(function(it){ %>
+          <li>
+            <div>
+              <strong><a href="/lord/<%= route %>/<%= it._id %>"><%= it.name %></a></strong>
+              <% if (it.role) { %> <div class="muted"> — <em><%= it.role %></em></div><% } %>
+            </div>
+            <div class="lord-actions">
+              <form action="/lord/<%= route %>/<%= it._id %>/delete" method="post" onsubmit="return confirm('Tem certeza que deseja excluir este item?');">
+                <button class="btn-delete" type="submit">Excluir</button>
+              </form>
+              <a class="btn-small" href="/lord/<%= route %>/<%= it._id %>/edit">Editar</a>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p>Nenhum item ainda.</p>
+    <% } %>
+  </body>
+</html>
